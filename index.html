@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière | 上質なプライベートリラクゼーションサロン</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            beige: {
+              50:  '#FBF9F6',
+              100: '#F7F3ED',
+              200: '#EDE5D8',
+              300: '#DDD0BE',
+            },
+            gold: {
+              300: '#E8CC8A',
+              400: '#D4B06A',
+              500: '#C9A96E',
+              600: '#A07840',
+              700: '#7A5A2E',
+            },
+            brown: {
+              200: '#C8B090',
+              300: '#A89070',
+              400: '#8B7355',
+              600: '#5C4A30',
+              700: '#3E3020',
+              800: '#2C2416',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans:  ['"Noto Sans JP"', 'sans-serif'],
+          },
+          letterSpacing: {
+            widest:      '0.25em',
+            'ultra-wide':'0.45em',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: #FAF8F5;
+      color: #2C2416;
+    }
+
+    /* ── Ornament divider ─────────────────────────── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ornament::before {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #C9A96E);
+    }
+    .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to left, transparent, #C9A96E);
+    }
+
+    /* ── Fade-in on scroll ────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.85s cubic-bezier(0.16,1,0.3,1);
+    }
+    .fade-in.visible           { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1           { transition-delay: 0.12s; }
+    .fade-in-delay-2           { transition-delay: 0.24s; }
+    .fade-in-delay-3           { transition-delay: 0.36s; }
+    .fade-in-delay-4           { transition-delay: 0.48s; }
+
+    /* ── Hero ─────────────────────────────────────── */
+    .hero-bg {
+      background: linear-gradient(150deg, #FBFAF7 0%, #F5EED8 45%, #EDE0C0 75%, #F3ECD6 100%);
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 15% 55%, rgba(201,169,110,.13) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 85% 20%, rgba(201,169,110,.09) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ── Buttons ──────────────────────────────────── */
+    .btn-gold {
+      display: inline-block;
+      padding: 13px 38px;
+      border: 1.5px solid #C9A96E;
+      color: #7A5A2E;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 400;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      transition: background 0.3s, color 0.3s;
+      cursor: pointer;
+    }
+    .btn-gold:hover {
+      background: #C9A96E;
+      color: #FAF8F5;
+    }
+    .btn-gold-filled {
+      background: #C9A96E;
+      color: #FAF8F5;
+    }
+    .btn-gold-filled:hover {
+      background: #A07840;
+      border-color: #A07840;
+    }
+
+    /* ── Nav link ─────────────────────────────────── */
+    .nav-link {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: #5C4A30;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: #C9A96E; }
+
+    /* ── Service card ─────────────────────────────── */
+    .service-card {
+      background: #FFFDF9;
+      border: 1px solid #EDE5D8;
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1),
+                  box-shadow 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 48px rgba(44,36,22,.08);
+    }
+
+    /* ── Price card ───────────────────────────────── */
+    .price-card {
+      background: #FFFDF9;
+      border: 1px solid #EDE5D8;
+    }
+    .price-card.featured {
+      background: linear-gradient(160deg, #2C2416 0%, #3E3020 100%);
+      border-color: #C9A96E;
+    }
+
+    /* ── Form inputs ──────────────────────────────── */
+    .form-input {
+      width: 100%;
+      padding: 11px 16px;
+      border: 1px solid #DDD0BE;
+      background: #FFFDF9;
+      color: #2C2416;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: #C9A96E; }
+
+    /* ── Map placeholder ──────────────────────────── */
+    .map-bg {
+      background: linear-gradient(135deg, #EDE5D8 0%, #DDD0BE 100%);
+    }
+    .map-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 24px,
+          rgba(201,169,110,.07) 24px,
+          rgba(201,169,110,.07) 25px
+        );
+    }
+
+    /* ── Dot pattern background ───────────────────── */
+    .dot-pattern {
+      background-image:
+        radial-gradient(circle, rgba(201,169,110,.12) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    /* ── Scroll indicator ─────────────────────────── */
+    @keyframes scroll-bar {
+      0%   { transform: translateY(-100%); opacity: 1; }
+      100% { transform: translateY(100%);  opacity: 0; }
+    }
+    .scroll-bar {
+      animation: scroll-bar 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ═══════════════════════════════════════ NAV ════ -->
+  <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-shadow duration-300"
+       style="background: rgba(250,248,245,0.92); backdrop-filter: blur(10px);">
+    <div class="border-b border-beige-200">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+
+        <a href="#top" class="font-serif text-xl italic text-brown-800 tracking-widest">Lumière</a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#service" class="nav-link">SERVICE</a>
+          <a href="#price"   class="nav-link">PRICE</a>
+          <a href="#concept" class="nav-link">CONCEPT</a>
+          <a href="#access"  class="nav-link">ACCESS</a>
+          <a href="#reserve" class="btn-gold py-2 px-6 text-xs">ご予約</a>
+        </div>
+
+        <button id="menu-btn" class="md:hidden text-brown-600 focus:outline-none" aria-label="メニュー">
+          <svg id="icon-open"  width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M3 12h18M3 6h18M3 18h18" stroke-linecap="round"/>
+          </svg>
+          <svg id="icon-close" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" class="hidden">
+            <path d="M6 6l12 12M18 6l-12 12" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-beige-200">
+      <div class="px-6 py-5 flex flex-col gap-5">
+        <a href="#service" class="nav-link" onclick="closeMobileMenu()">SERVICE</a>
+        <a href="#price"   class="nav-link" onclick="closeMobileMenu()">PRICE</a>
+        <a href="#concept" class="nav-link" onclick="closeMobileMenu()">CONCEPT</a>
+        <a href="#access"  class="nav-link" onclick="closeMobileMenu()">ACCESS</a>
+        <a href="#reserve" class="btn-gold text-center text-xs py-3 mt-1" onclick="closeMobileMenu()">ご予約</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════ HERO ════ -->
+  <section id="top" class="hero-bg relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20">
+
+    <div class="fade-in">
+      <p class="text-gold-500 text-xs tracking-ultra-wide font-light mb-6">PRIVATE RELAXATION SALON</p>
+    </div>
+
+    <div class="fade-in fade-in-delay-1">
+      <h1 class="font-serif text-6xl md:text-8xl italic text-brown-800"
+          style="letter-spacing: 0.06em;">Lumière</h1>
+    </div>
+
+    <div class="fade-in fade-in-delay-2 ornament max-w-[220px] mx-auto my-7">
+      <span class="text-gold-400 text-xs leading-none">✦</span>
+    </div>
+
+    <div class="fade-in fade-in-delay-2">
+      <h2 class="text-2xl md:text-3xl text-brown-700 font-light tracking-widest mb-5">
+        上質な時間を、あなたに。
+      </h2>
+      <p class="text-brown-400 text-sm md:text-base font-light leading-loose max-w-md mx-auto">
+        日常から離れ、心と体を深く解きほぐす。<br>
+        Lumièreは、あなただけの特別なひとときをお届けする<br>
+        完全プライベートサロンです。
+      </p>
+    </div>
+
+    <div class="fade-in fade-in-delay-3 flex flex-col sm:flex-row items-center gap-5 mt-10">
+      <a href="#reserve" class="btn-gold text-sm">ご予約はこちら</a>
+      <a href="#service" class="text-brown-300 text-xs tracking-widest hover:text-gold-500 transition-colors">
+        サービスを見る →
+      </a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+      <span class="text-brown-300 text-[10px] tracking-ultra-wide font-light">SCROLL</span>
+      <div class="w-px h-12 bg-beige-300 relative overflow-hidden">
+        <span class="absolute inset-x-0 top-0 h-4 bg-gold-400 scroll-bar"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════ SERVICES ════ -->
+  <section id="service" class="py-24 md:py-32 px-6 bg-beige-50">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="text-center mb-16 fade-in">
+        <p class="text-gold-500 text-xs tracking-ultra-wide font-light mb-3">SERVICE</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-5">施術メニュー</h2>
+        <div class="ornament max-w-[200px] mx-auto">
+          <span class="text-gold-400 text-xs">✦</span>
+        </div>
+        <p class="text-brown-400 text-sm font-light mt-6 leading-loose">
+          厳選した素材と確かな技術で、心身の深いところからほぐします。
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Facial -->
+        <div class="service-card p-9 text-center fade-in fade-in-delay-1">
+          <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full bg-beige-100 border border-beige-200">
+            <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="12" stroke="#C9A96E" stroke-width="1.1" fill="none"/>
+              <circle cx="20" cy="20" r="7.5" stroke="#C9A96E" stroke-width="0.7" fill="none" stroke-dasharray="2 2.5"/>
+              <path d="M15.5 22c.8 1.5 2.4 2.5 4.5 2.5s3.7-1 4.5-2.5" stroke="#C9A96E" stroke-width="1" stroke-linecap="round" fill="none"/>
+              <circle cx="16.5" cy="18" r="1.1" fill="#C9A96E"/>
+              <circle cx="23.5" cy="18" r="1.1" fill="#C9A96E"/>
+              <path d="M20 8.5V6m0 28v-2.5M8.5 20H6m28 0h-2.5" stroke="#C9A96E" stroke-width="0.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-brown-800 mb-1">フェイシャル</h3>
+          <p class="text-gold-500 text-[10px] tracking-widest mb-5">FACIAL</p>
+          <p class="text-brown-400 text-sm font-light leading-loose">
+            植物由来の美容液を使用したオリジナルフェイシャル。肌の奥深くまでアプローチし、透明感と弾力を取り戻します。クレンジングから美白ケアまで丁寧に対応いたします。
+          </p>
+          <div class="mt-7 pt-6 border-t border-beige-200">
+            <span class="text-brown-300 text-xs tracking-wide">60分〜 ／ ¥12,000〜</span>
+          </div>
+        </div>
+
+        <!-- Body Care -->
+        <div class="service-card p-9 text-center fade-in fade-in-delay-2">
+          <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full bg-beige-100 border border-beige-200">
+            <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="6" r="3" stroke="#C9A96E" stroke-width="1" fill="none"/>
+              <path d="M15 11c-2 3-3 8-3 12 0 5 2 9 2 12" stroke="#C9A96E" stroke-width="1" stroke-linecap="round" fill="none"/>
+              <path d="M25 11c2 3 3 8 3 12 0 5-2 9-2 12" stroke="#C9A96E" stroke-width="1" stroke-linecap="round" fill="none"/>
+              <path d="M17 35h6" stroke="#C9A96E" stroke-width="1" stroke-linecap="round"/>
+              <path d="M14 17c2-1.5 4-2 6-2s4 .5 6 2" stroke="#C9A96E" stroke-width="0.75" stroke-linecap="round" fill="none"/>
+              <path d="M13 23c2.5-1.5 4.5-2 7-2s4.5.5 7 2" stroke="#C9A96E" stroke-width="0.75" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-brown-800 mb-1">ボディケア</h3>
+          <p class="text-gold-500 text-[10px] tracking-widest mb-5">BODY CARE</p>
+          <p class="text-brown-400 text-sm font-light leading-loose">
+            アロマオイルを用いたリンパドレナージュで、全身のめぐりを整えます。日々の疲れやむくみをほぐし、内側から輝くような美しいボディラインへ導きます。
+          </p>
+          <div class="mt-7 pt-6 border-t border-beige-200">
+            <span class="text-brown-300 text-xs tracking-wide">90分〜 ／ ¥16,000〜</span>
+          </div>
+        </div>
+
+        <!-- Head Spa -->
+        <div class="service-card p-9 text-center fade-in fade-in-delay-3">
+          <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center rounded-full bg-beige-100 border border-beige-200">
+            <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+              <path d="M12 23C12 15 15.5 10 20 10s8 5 8 13" stroke="#C9A96E" stroke-width="1.1" fill="none"/>
+              <path d="M12 23c0 4.5 1.8 7 4 7h8c2.2 0 4-2.5 4-7" stroke="#C9A96E" stroke-width="1.1" fill="none"/>
+              <path d="M16 30v4m8-4v4" stroke="#C9A96E" stroke-width="1" stroke-linecap="round"/>
+              <path d="M16 34h8" stroke="#C9A96E" stroke-width="1" stroke-linecap="round"/>
+              <path d="M16.5 20c0 0 1.5-2.5 3.5-2.5s3.5 2.5 3.5 2.5" stroke="#C9A96E" stroke-width="0.85" stroke-linecap="round" fill="none"/>
+              <path d="M20 10V7.5m-5.5 3.5-2-2m13 2 2-2" stroke="#C9A96E" stroke-width="0.85" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-brown-800 mb-1">ヘッドスパ</h3>
+          <p class="text-gold-500 text-[10px] tracking-widest mb-5">HEAD SPA</p>
+          <p class="text-brown-400 text-sm font-light leading-loose">
+            頭皮の深部までアプローチするプレミアムヘッドスパ。精油ブレンドのトリートメントで血行を促進し、ストレスによる緊張を解放。心地よい眠りへと誘います。
+          </p>
+          <div class="mt-7 pt-6 border-t border-beige-200">
+            <span class="text-brown-300 text-xs tracking-wide">45分〜 ／ ¥8,500〜</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ PRICE ═════ -->
+  <section id="price" class="py-24 md:py-32 px-6 bg-cream dot-pattern">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="text-center mb-16 fade-in">
+        <p class="text-gold-500 text-xs tracking-ultra-wide font-light mb-3">PRICE</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-5">料金表</h2>
+        <div class="ornament max-w-[200px] mx-auto">
+          <span class="text-gold-400 text-xs">✦</span>
+        </div>
+        <p class="text-brown-300 text-sm font-light mt-6">すべての価格は税込表示です</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Facial -->
+        <div class="price-card p-8 fade-in fade-in-delay-1">
+          <div class="text-center mb-8">
+            <p class="text-gold-500 text-[10px] tracking-widest mb-2">FACIAL</p>
+            <h3 class="font-serif text-2xl text-brown-800">フェイシャル</h3>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between py-3.5 border-b border-beige-200">
+              <div><p class="text-brown-700 text-sm">ベーシックコース</p><p class="text-brown-300 text-[11px] mt-0.5">60分</p></div>
+              <p class="font-serif text-lg text-brown-800">¥12,000</p>
+            </div>
+            <div class="flex items-center justify-between py-3.5 border-b border-beige-200">
+              <div><p class="text-brown-700 text-sm">プレミアムコース</p><p class="text-brown-300 text-[11px] mt-0.5">90分</p></div>
+              <p class="font-serif text-lg text-brown-800">¥18,000</p>
+            </div>
+            <div class="flex items-center justify-between py-3.5 border-b border-beige-200">
+              <div><p class="text-brown-700 text-sm">ラグジュアリーコース</p><p class="text-brown-300 text-[11px] mt-0.5">120分</p></div>
+              <p class="font-serif text-lg text-brown-800">¥25,000</p>
+            </div>
+            <div class="flex items-center justify-between py-3.5">
+              <div><p class="text-brown-700 text-sm">美白特化コース</p><p class="text-brown-300 text-[11px] mt-0.5">90分</p></div>
+              <p class="font-serif text-lg text-brown-800">¥22,000</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Body Care — featured -->
+        <div class="price-card featured p-8 fade-in fade-in-delay-2 relative overflow-hidden">
+          <div class="absolute top-5 right-5">
+            <span class="text-[10px] text-gold-300 tracking-widest border border-gold-700 px-2 py-1">人気 No.1</span>
+          </div>
+          <div class="text-center mb-8">
+            <p class="text-gold-300 text-[10px] tracking-widest mb-2">BODY CARE</p>
+            <h3 class="font-serif text-2xl text-beige-100">ボディケア</h3>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between py-3.5 border-b border-brown-700">
+              <div><p class="text-beige-200 text-sm">リラックスコース</p><p class="text-brown-400 text-[11px] mt-0.5">90分</p></div>
+              <p class="font-serif text-lg text-gold-300">¥16,000</p>
+            </div>
+            <div class="flex items-center justify-between py-3.5 border-b border-brown-700">
+              <div><p class="text-beige-200 text-sm">全身アロマコース</p><p class="text-brown-400 text-[11px] mt-0.5">120分</p></div>
+              <p class="font-serif text-lg text-gold-300">¥22,000</p>
+            </div>
+            <div class="flex items-center justify-between py-3.5 border-b border-brown-700">
+              <div><p class="text-beige-200 text-sm">デトックスコース</p><p class="text-brown-400 text-[11px] mt-0.5">150分</p></div>
+              <p class="font-serif text-lg text-gold-300">¥30,000</p>
+            </div>
+            <div class="flex items-center justify-between py-3.5">
+              <div><p class="text-beige-200 text-sm">ブライダルコース</p><p class="text-brown-400 text-[11px] mt-0.5">180分</p></div>
+              <p class="font-serif text-lg text-gold-300">¥38,000</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Head Spa -->
+        <div class="price-card p-8 fade-in fade-in-delay-3">
+          <div class="text-center mb-8">
+            <p class="text-gold-500 text-[10px] tracking-widest mb-2">HEAD SPA</p>
+            <h3 class="font-serif text-2xl text-brown-800">ヘッドスパ</h3>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between py-3.5 border-b border-beige-200">
+              <div><p class="text-brown-700 text-sm">スタンダードコース</p><p class="text-brown-300 text-[11px] mt-0.5">45分</p></div>
+              <p class="font-serif text-lg text-brown-800">¥8,500</p>
+            </div>
+            <div class="flex items-center justify-between py-3.5 border-b border-beige-200">
+              <div><p class="text-brown-700 text-sm">プレミアムコース</p><p class="text-brown-300 text-[11px] mt-0.5">60分</p></div>
+              <p class="font-serif text-lg text-brown-800">¥12,000</p>
+            </div>
+            <div class="flex items-center justify-between py-3.5 border-b border-beige-200">
+              <div><p class="text-brown-700 text-sm">ディープリペアコース</p><p class="text-brown-300 text-[11px] mt-0.5">75分</p></div>
+              <p class="font-serif text-lg text-brown-800">¥15,000</p>
+            </div>
+            <div class="flex items-center justify-between py-3.5">
+              <div><p class="text-brown-700 text-sm">フェイシャルセット</p><p class="text-brown-300 text-[11px] mt-0.5">120分</p></div>
+              <p class="font-serif text-lg text-brown-800">¥22,000</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p class="text-center text-brown-300 text-xs font-light mt-8">
+        ※ 初回限定 20% OFF ／ 2名様同時のご来店で各 ¥2,000 引き
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════ CONCEPT ═════ -->
+  <section id="concept" class="py-24 md:py-32 px-6 bg-beige-50">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="text-center mb-16 fade-in">
+        <p class="text-gold-500 text-xs tracking-ultra-wide font-light mb-3">CONCEPT</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-5">Lumièreのこだわり</h2>
+        <div class="ornament max-w-[200px] mx-auto">
+          <span class="text-gold-400 text-xs">✦</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-10 mt-4">
+
+        <!-- 厳選素材 -->
+        <div class="text-center fade-in fade-in-delay-1">
+          <div class="w-20 h-20 mx-auto mb-7 flex items-center justify-center">
+            <svg width="62" height="62" viewBox="0 0 62 62" fill="none">
+              <circle cx="31" cy="31" r="29" stroke="#C9A96E" stroke-width="0.8" fill="none"/>
+              <path d="M31 12C31 12 21 21 21 31s10 19 10 19 10-9 10-19-10-19-10-19Z"
+                    stroke="#C9A96E" stroke-width="1.1" fill="none"/>
+              <path d="M12 31h38" stroke="#C9A96E" stroke-width="0.8"/>
+              <path d="M21 17.5c0 0 5 4 10 0" stroke="#C9A96E" stroke-width="0.7" stroke-linecap="round" fill="none"/>
+              <path d="M21 44.5c0 0 5-4 10 0" stroke="#C9A96E" stroke-width="0.7" stroke-linecap="round" fill="none"/>
+              <circle cx="31" cy="31" r="3.5" fill="#C9A96E" opacity="0.35"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-brown-800 mb-3">厳選素材</h3>
+          <div class="w-8 h-px bg-gold-400 mx-auto mb-5"></div>
+          <p class="text-brown-400 text-sm font-light leading-loose">
+            国内外から厳選したオーガニック植物エキスや希少な精油を使用。合成保存料・鉱物油不使用の安心処方で、敏感肌の方にもご利用いただけます。
+          </p>
+        </div>
+
+        <!-- 完全個室 -->
+        <div class="text-center fade-in fade-in-delay-2">
+          <div class="w-20 h-20 mx-auto mb-7 flex items-center justify-center">
+            <svg width="62" height="62" viewBox="0 0 62 62" fill="none">
+              <circle cx="31" cy="31" r="29" stroke="#C9A96E" stroke-width="0.8" fill="none"/>
+              <rect x="16" y="19" width="30" height="25" rx="1" stroke="#C9A96E" stroke-width="1.1" fill="none"/>
+              <path d="M16 27h30" stroke="#C9A96E" stroke-width="0.8"/>
+              <path d="M25 19v25" stroke="#C9A96E" stroke-width="0.8"/>
+              <circle cx="20.5" cy="35" r="2" fill="#C9A96E" opacity="0.6"/>
+              <rect x="30" y="31" width="10" height="13" rx="0.5"
+                    stroke="#C9A96E" stroke-width="0.75" fill="none"/>
+              <circle cx="33" cy="38" r="1.2" fill="#C9A96E" opacity="0.5"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-brown-800 mb-3">完全個室</h3>
+          <div class="w-8 h-px bg-gold-400 mx-auto mb-5"></div>
+          <p class="text-brown-400 text-sm font-light leading-loose">
+            全室完全個室のプライベート空間。他のお客様を気にせず、完全にリラックスしていただけます。上質な香りと音楽で包まれた、至福のひとときをお過ごしください。
+          </p>
+        </div>
+
+        <!-- 女性専用スタッフ -->
+        <div class="text-center fade-in fade-in-delay-3">
+          <div class="w-20 h-20 mx-auto mb-7 flex items-center justify-center">
+            <svg width="62" height="62" viewBox="0 0 62 62" fill="none">
+              <circle cx="31" cy="31" r="29" stroke="#C9A96E" stroke-width="0.8" fill="none"/>
+              <circle cx="31" cy="23" r="8" stroke="#C9A96E" stroke-width="1.1" fill="none"/>
+              <path d="M16 47c0-8 6.7-13 15-13s15 5 15 13"
+                    stroke="#C9A96E" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+              <path d="M31 31v5" stroke="#C9A96E" stroke-width="0.8" stroke-linecap="round"/>
+              <path d="M27.5 34c0 0 1.5 2 3.5 2s3.5-2 3.5-2"
+                    stroke="#C9A96E" stroke-width="0.75" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl text-brown-800 mb-3">女性専用スタッフ</h3>
+          <div class="w-8 h-px bg-gold-400 mx-auto mb-5"></div>
+          <p class="text-brown-400 text-sm font-light leading-loose">
+            全スタッフが女性のプロフェッショナルセラピスト。豊富な経験と確かな技術を持つ女性スタッフが、安心して施術を受けていただける環境をご提供します。
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Philosophy quote -->
+      <div class="mt-20 text-center fade-in">
+        <div class="ornament max-w-[240px] mx-auto mb-10">
+          <span class="text-gold-400 text-xs">✦</span>
+        </div>
+        <blockquote class="font-serif text-xl md:text-2xl italic text-brown-700 leading-loose max-w-xl mx-auto">
+          "美しさとは、内側から輝くもの。<br>
+          Lumièreは、その光を引き出す<br>
+          お手伝いをいたします。"
+        </blockquote>
+        <p class="text-brown-300 text-[10px] tracking-ultra-wide font-light mt-7">— LUMIÈRE PHILOSOPHY</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════ ACCESS ══════ -->
+  <section id="access" class="py-24 md:py-32 px-6 bg-cream">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="text-center mb-16 fade-in">
+        <p class="text-gold-500 text-xs tracking-ultra-wide font-light mb-3">ACCESS</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-5">アクセス・営業時間</h2>
+        <div class="ornament max-w-[200px] mx-auto">
+          <span class="text-gold-400 text-xs">✦</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+
+        <!-- Map placeholder -->
+        <div class="fade-in fade-in-delay-1">
+          <div class="map-bg relative h-72 md:h-80 overflow-hidden flex items-center justify-center">
+            <div class="relative z-10 text-center">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" class="mx-auto mb-3">
+                <circle cx="22" cy="19" r="9" stroke="#C9A96E" stroke-width="1.5" fill="none"/>
+                <path d="M22 28c0 0-11 9 0 9 11 0 0-9 0-9Z"
+                      stroke="#C9A96E" stroke-width="1.5" stroke-linejoin="round"
+                      fill="rgba(201,169,110,.2)"/>
+                <circle cx="22" cy="19" r="3.5" fill="#C9A96E"/>
+              </svg>
+              <p class="text-brown-600 text-sm font-light tracking-wide">東京都港区南青山 3-XX-XX</p>
+              <p class="text-brown-400 text-xs mt-1 font-light">表参道駅 A5出口 徒歩5分</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="fade-in fade-in-delay-2 space-y-9">
+
+          <div>
+            <p class="text-gold-500 text-[10px] tracking-widest font-light mb-4">SALON INFO</p>
+            <div class="space-y-4">
+              <div class="flex gap-5">
+                <span class="text-brown-300 text-xs w-14 flex-shrink-0 pt-0.5 font-light">住所</span>
+                <span class="text-brown-700 text-sm font-light leading-relaxed">
+                  〒107-0062<br>東京都港区南青山 3-XX-XX<br>青山プレイスビル 3F
+                </span>
+              </div>
+              <div class="flex gap-5">
+                <span class="text-brown-300 text-xs w-14 flex-shrink-0 pt-0.5 font-light">アクセス</span>
+                <span class="text-brown-700 text-sm font-light leading-relaxed">
+                  東京メトロ銀座線・千代田線・半蔵門線<br>「表参道駅」A5出口 徒歩5分
+                </span>
+              </div>
+              <div class="flex gap-5">
+                <span class="text-brown-300 text-xs w-14 flex-shrink-0 pt-0.5 font-light">TEL</span>
+                <span class="text-brown-700 text-sm font-light">03-XXXX-XXXX</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-gold-500 text-[10px] tracking-widest font-light mb-4">BUSINESS HOURS</p>
+            <div class="border border-beige-200 divide-y divide-beige-200">
+              <div class="flex justify-between px-4 py-3">
+                <span class="text-brown-600 text-sm font-light">月・水・木・金</span>
+                <span class="text-brown-800 text-sm">10:00 – 20:00</span>
+              </div>
+              <div class="flex justify-between px-4 py-3">
+                <span class="text-brown-600 text-sm font-light">土・日・祝</span>
+                <span class="text-brown-800 text-sm">10:00 – 18:00</span>
+              </div>
+              <div class="flex justify-between px-4 py-3">
+                <span class="text-brown-600 text-sm font-light">定休日</span>
+                <span class="text-brown-800 text-sm">毎週火曜日</span>
+              </div>
+            </div>
+            <p class="text-brown-300 text-xs mt-3 font-light">※ 最終受付は終業1時間前となります</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ RESERVATION ════ -->
+  <section id="reserve" class="py-24 md:py-32 px-6"
+           style="background: linear-gradient(155deg, #2C2416 0%, #3E3020 50%, #2C2416 100%);">
+    <div class="max-w-2xl mx-auto">
+
+      <div class="text-center mb-14 fade-in">
+        <p class="text-gold-400 text-xs tracking-ultra-wide font-light mb-3">RESERVATION</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-beige-100 mb-5">ご予約</h2>
+        <div class="ornament max-w-[200px] mx-auto">
+          <span class="text-gold-500 text-xs">✦</span>
+        </div>
+        <p class="text-brown-400 text-sm font-light mt-6">
+          ご予約はお電話またはフォームよりお気軽にどうぞ
+        </p>
+      </div>
+
+      <form class="space-y-6 fade-in fade-in-delay-1" onsubmit="return false;">
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-gold-400 text-[10px] tracking-widest mb-2">
+              お名前 <span class="text-gold-600">*</span>
+            </label>
+            <input type="text" placeholder="山田 花子" class="form-input">
+          </div>
+          <div>
+            <label class="block text-gold-400 text-[10px] tracking-widest mb-2">
+              フリガナ <span class="text-gold-600">*</span>
+            </label>
+            <input type="text" placeholder="ヤマダ ハナコ" class="form-input">
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-gold-400 text-[10px] tracking-widest mb-2">
+              メールアドレス <span class="text-gold-600">*</span>
+            </label>
+            <input type="email" placeholder="example@email.com" class="form-input">
+          </div>
+          <div>
+            <label class="block text-gold-400 text-[10px] tracking-widest mb-2">
+              お電話番号
+            </label>
+            <input type="tel" placeholder="090-XXXX-XXXX" class="form-input">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-gold-400 text-[10px] tracking-widest mb-2">
+            ご希望メニュー <span class="text-gold-600">*</span>
+          </label>
+          <div class="relative">
+            <select class="form-input appearance-none pr-10">
+              <option value="">メニューを選択してください</option>
+              <optgroup label="── フェイシャル ──">
+                <option>ベーシックコース（60分）¥12,000</option>
+                <option>プレミアムコース（90分）¥18,000</option>
+                <option>ラグジュアリーコース（120分）¥25,000</option>
+                <option>美白特化コース（90分）¥22,000</option>
+              </optgroup>
+              <optgroup label="── ボディケア ──">
+                <option>リラックスコース（90分）¥16,000</option>
+                <option>全身アロマコース（120分）¥22,000</option>
+                <option>デトックスコース（150分）¥30,000</option>
+                <option>ブライダルコース（180分）¥38,000</option>
+              </optgroup>
+              <optgroup label="── ヘッドスパ ──">
+                <option>スタンダードコース（45分）¥8,500</option>
+                <option>プレミアムコース（60分）¥12,000</option>
+                <option>ディープリペアコース（75分）¥15,000</option>
+                <option>フェイシャルセット（120分）¥22,000</option>
+              </optgroup>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5">
+                <path d="M6 9l6 6 6-6" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-gold-400 text-[10px] tracking-widest mb-2">
+              ご希望日 <span class="text-gold-600">*</span>
+            </label>
+            <input type="date" class="form-input">
+          </div>
+          <div>
+            <label class="block text-gold-400 text-[10px] tracking-widest mb-2">
+              ご希望時間帯
+            </label>
+            <div class="relative">
+              <select class="form-input appearance-none pr-10">
+                <option>午前 10:00〜12:00</option>
+                <option>午後 12:00〜15:00</option>
+                <option>午後 15:00〜18:00</option>
+                <option>夕方 18:00〜</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5">
+                  <path d="M6 9l6 6 6-6" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-gold-400 text-[10px] tracking-widest mb-2">
+            ご要望・アレルギー等
+          </label>
+          <textarea rows="4"
+                    placeholder="肌トラブルやアレルギー、ご要望などがあればお聞かせください"
+                    class="form-input resize-none"></textarea>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <input type="checkbox" id="agree" class="mt-1 cursor-pointer"
+                 style="accent-color: #C9A96E;">
+          <label for="agree" class="text-brown-400 text-xs font-light leading-relaxed cursor-pointer">
+            <a href="#" class="text-gold-400 hover:underline">プライバシーポリシー</a>に同意の上、送信します
+          </label>
+        </div>
+
+        <button type="submit" class="btn-gold btn-gold-filled w-full text-sm py-4 tracking-widest">
+          予約リクエストを送信する
+        </button>
+
+        <p class="text-center text-brown-400 text-xs font-light">
+          または
+          <a href="tel:03-XXXX-XXXX" class="text-gold-400 hover:underline">03-XXXX-XXXX</a>
+          にお電話ください
+        </p>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ FOOTER ════ -->
+  <footer style="background:#2C2416;" class="py-14 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+
+      <h2 class="font-serif text-2xl italic text-beige-100 tracking-widest mb-1">Lumière</h2>
+      <p class="text-brown-400 text-[10px] tracking-widest font-light mb-8">PRIVATE RELAXATION SALON</p>
+
+      <div class="ornament max-w-[180px] mx-auto mb-8" style="--tw-border-opacity:1;">
+        <span class="text-gold-700 text-[10px]">✦</span>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 mb-9">
+        <a href="#service" class="text-brown-400 text-[10px] tracking-widest hover:text-gold-400 transition-colors font-light">SERVICE</a>
+        <a href="#price"   class="text-brown-400 text-[10px] tracking-widest hover:text-gold-400 transition-colors font-light">PRICE</a>
+        <a href="#concept" class="text-brown-400 text-[10px] tracking-widest hover:text-gold-400 transition-colors font-light">CONCEPT</a>
+        <a href="#access"  class="text-brown-400 text-[10px] tracking-widest hover:text-gold-400 transition-colors font-light">ACCESS</a>
+        <a href="#reserve" class="text-brown-400 text-[10px] tracking-widest hover:text-gold-400 transition-colors font-light">RESERVATION</a>
+      </div>
+
+      <div class="border-t border-brown-700 pt-8 space-y-1">
+        <p class="text-brown-400 text-[11px] font-light">© 2024 Lumière. All Rights Reserved.</p>
+        <p class="text-brown-600 text-[10px] font-light">※ このサイトは架空のサロンを想定したデモサイトです</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Mobile menu ────────────────────────────────── */
+    const menuBtn    = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen   = document.getElementById('icon-open');
+    const iconClose  = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden',  !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+
+    /* ── Fade-in observer ───────────────────────────── */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+    /* ── Smooth-scroll anchor links ─────────────────── */
+    const NAV_H = 72;
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        window.scrollTo({
+          top: target.getBoundingClientRect().top + window.scrollY - NAV_H,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    /* ── Nav shadow on scroll ───────────────────────── */
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.style.boxShadow = window.scrollY > 40
+        ? '0 2px 20px rgba(44,36,22,.07)'
+        : 'none';
+    }, { passive: true });
+  </script>
+</body>
+</html>
